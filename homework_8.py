@@ -50,3 +50,29 @@ class MathExam(Exam):
     def calculate_grade(self):
         return self._grade_from_score()
 
+class PhysicsExam(Exam):
+    def __init__(self, student_name, exam_date, lab_score, theory_score):
+        super().__init__(student_name, exam_date)
+        self.lab_score = lab_score
+        self.theory_score = theory_score
+
+        total = lab_score + theory_score
+        self.set_score(total)
+
+    def calculate_grade(self):
+        return self._grade_from_score()
+
+class EnglishExam(Exam):
+    def __init__(self, student_name, exam_date, reading, writing, speaking, listening):
+        super().__init__(student_name, exam_date)
+        self.reading = reading
+        self.writing = writing
+        self.speaking = speaking
+        self.listening = listening
+
+        ortacha = (reading + writing + speaking + listening) / 4
+        self.set_score(ortacha)
+
+    def calculate_grade(self):
+        return self._grade_from_score()
+
