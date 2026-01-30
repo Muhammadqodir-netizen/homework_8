@@ -76,3 +76,11 @@ class EnglishExam(Exam):
     def calculate_grade(self):
         return self._grade_from_score()
 
+
+math = MathExam("Ali", "2026-01-20", 18, 20)
+physics = PhysicsExam("Vali", "2026-01-21", 45, 40)
+english = EnglishExam("Hasan", "2026-01-22", 85, 78, 90, 88)
+
+print(math.get_student_name(), math.get_score(), math.calculate_grade())
+print(physics.get_student_name(), physics.get_score(), physics.calculate_grade())
+print(english.get_student_name(), english.get_score(), english.calculate_grade())
